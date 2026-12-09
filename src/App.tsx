@@ -209,7 +209,7 @@ export default function App() {
         </div>
       )}
 
-      <main className={`content ${tab}`}>
+      <main className={`content tab-${tab}`}>
         {showSetup && (
           <section className="setup card">
             <h2>Set up tonight</h2>

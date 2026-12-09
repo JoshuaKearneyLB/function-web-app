@@ -163,7 +163,7 @@ h3 {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
-.content.seating {
+.content.tab-seating {
   display: flex;
   flex-direction: column;
   overflow: hidden;
