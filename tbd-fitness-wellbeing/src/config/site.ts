@@ -42,6 +42,10 @@ export interface SiteConfig {
   businessNameDisplay: string;
   parentGroup: string;
   locationShort: string;
+  /** Where sessions happen (studio / mobile / partner gym). Not yet decided by Phil. */
+  sessionLocation: string;
+  /** Shown publicly while sessionLocation is still a placeholder. */
+  sessionLocationFallback: string;
   servicePostcodes: string;
   contactEmail: string;
   contactPhone: string;
@@ -61,15 +65,25 @@ export interface SiteConfig {
     primaryCta: string;
     secondaryCta: string;
     snapshotTitle: string;
+    snapshotChip: string;
     snapshotPoints: string[];
   };
+  intro: { title: string; paragraphs: string[] };
+  trustTitle: string;
   trust: TitledText[];
+  servicesHeader: { title: string; intro: string };
   services: Service[];
   approach: {
     eyebrow: string;
     title: string;
+    subheadline: string;
     paragraphs: string[];
+    groupTitle: string;
+    groupText: string;
+    principlesTitle: string;
     principles: TitledText[];
+    ctaTitle: string;
+    ctaLabel: string;
   };
   steps: TitledText[];
   faqs: Faq[];
@@ -89,66 +103,90 @@ export interface SiteConfig {
   };
 }
 
+/*
+ * Copy follows Phil's business overview document (the Bradford & West Yorkshire
+ * version). Anything his document leaves open — session location, contact
+ * details, hours, pricing — stays a [placeholder] and is NOT claimed on the page.
+ */
 export const siteConfig: SiteConfig = {
-  // TODO: replace once the final business name is confirmed.
+  // TODO: confirm with Phil that "TBD Fitness and Wellbeing" is the final trading name.
   businessName: '[TBD Fitness and Wellbeing]',
-  // Short form used in the logo wordmark (also a placeholder until the name is confirmed).
   businessNameDisplay: 'TBD Fitness & Wellbeing',
   parentGroup: 'Phillosophy2.0 Group',
   locationShort: 'Bradford & West Yorkshire',
-  servicePostcodes: '[BD1–BD22 & Surrounding West Yorkshire Postcodes]',
+  // Phil's doc lists options still to decide: ground-floor/step-free studio,
+  // mobile home visits across Bradford & West Yorkshire, or partner gym.
+  sessionLocation: '[Session venue / delivery model — e.g. step-free studio in Bradford, mobile home visits, or partner gym]',
+  sessionLocationFallback:
+    'We are finalising session locations in Bradford and West Yorkshire. Tell us your area and any access needs, and we will confirm venue and access details with you before you book.',
+  servicePostcodes: '[Areas covered — to be confirmed]',
   contactEmail: '[hello@tbdfitnesswellbeing.co.uk]',
   contactPhone: '[07XXX XXXXXX]',
   whatsappLink: '[https://wa.me/447XXXXXXXXX]',
   instagramHandle: '[@tbdfitnesswellbeing]',
   instagramUrl: '[https://instagram.com/tbdfitnesswellbeing]',
-  calComBookingUrl: '[https://cal.com/tbdfitness/intro-or-session]',
+  calComBookingUrl: '[https://cal.com/your-booking-link]',
   web3FormsAccessKey: '[YOUR_WEB3FORMS_ACCESS_KEY]',
-  serviceHours: '[Mon–Fri 8am–8pm · Sat 9am–2pm]',
+  serviceHours: '[Service hours — to be confirmed]',
   tagline: 'Recover Smarter. Train Stronger.',
 
   seo: {
-    title: 'Mobile Sports Massage & Inclusive Personal Training in Bradford',
+    title: 'Inclusive Sports Injury Massage & Personal Training in Bradford',
     description:
-      'Mobile sports injury massage therapy and inclusive, disability-friendly personal training across Bradford and West Yorkshire. Part of the Phillosophy2.0 Group.',
+      'Sports injury massage therapy and personalised training in Bradford and West Yorkshire, welcoming people with disabilities, everyday movers, and anyone who feels left out of traditional gyms. Part of the Phillosophy2.0 Group.',
   },
 
   nav: [
     { label: 'Services', href: '#services' },
-    { label: 'Our Approach', href: '#approach' },
+    { label: 'About', href: '#approach' },
     { label: 'How It Works', href: '#how-it-works' },
     { label: 'FAQ', href: '#faq' },
   ],
 
   hero: {
-    eyebrow: 'Mobile Service • Bradford & West Yorkshire',
+    eyebrow: 'Bradford & West Yorkshire',
     headline: 'Inclusive Strength & Recovery in Bradford. Built Around You.',
     subheadline:
-      'Mobile sports injury massage therapy and personalised training from TBD Fitness and Wellbeing, part of the Phillosophy2.0 Group—welcoming people with disabilities, everyday movers, busy professionals, and anyone who feels left out of traditional gyms.',
+      'Sports injury massage therapy and personalised training in Bradford and West Yorkshire from TBD Fitness and Wellbeing, part of the Phillosophy2.0 Group—welcoming people with disabilities, everyday movers, busy professionals, and anyone who feels left out of traditional gyms.',
     primaryCta: 'Book a Session',
-    secondaryCta: 'Ask About Access Needs',
-    snapshotTitle: 'Session Snapshot',
+    secondaryCta: 'Explore Services',
+    snapshotTitle: 'What every session offers',
+    snapshotChip: '1-to-1',
     snapshotPoints: [
-      'No crowded gym floors',
-      'Portable treatment & training kit brought to you',
-      'Paced around your energy & mobility on the day',
+      'No judgement or pressure',
+      'Pace, positioning & pressure adjusted to you on the day',
+      'Access, sensory & communication needs planned in advance',
     ],
   },
 
+  intro: {
+    title: 'Fitness and Recovery That Meet You Where You Are',
+    paragraphs: [
+      'Traditional gyms and recovery services often feel intimidating, noisy, or built around a single “typical” body—leaving out people with disabilities, long-term conditions, chronic stiffness, or busy, complicated lives across Bradford and West Yorkshire.',
+      'At TBD Fitness and Wellbeing, we bring together sports injury massage therapy and personal training in a calm, adaptable environment. Whether you live with a physical or sensory disability, are managing ongoing muscular tension, returning after a setback, or building strength at your own pace, every session is shaped around your body, comfort, and goals.',
+    ],
+  },
+
+  trustTitle: 'Why People Across Bradford Choose Us',
   trust: [
     {
-      title: 'We Come to You',
-      text: 'Mobile sessions in your home or agreed local space across Bradford & West Yorkshire while we build toward our permanent facility.',
+      title: 'Welcoming & Adaptable',
+      text: 'We meet you without judgement or pressure, adjusting exercises, pace, and hands-on pressure to fit your body on the day.',
     },
     {
-      title: 'Disability & Beginner Friendly',
-      text: 'Adapted for physical or sensory disabilities, long-term conditions, older adults, and first-time movers.',
+      title: 'Clear Communication',
+      text: 'We explain every step clearly, check in on comfort and sensory/accessibility needs, and help you move at a sustainable pace.',
     },
     {
-      title: 'Safe, Scope-Aware Care',
-      text: 'Working transparently alongside your GP, hospital, or specialist physiotherapy care—never replacing medical advice.',
+      title: 'Part of the Phillosophy2.0 Group',
+      text: 'Rooted in a wider philosophy of practical wellbeing, consistency, and respectful, human-centred support.',
     },
   ],
+
+  servicesHeader: {
+    title: 'Inclusive Services in Bradford & West Yorkshire',
+    intro: 'Sports injury massage therapy and personal training adapted to your body, pace, and access needs.',
+  },
 
   services: [
     {
@@ -156,144 +194,148 @@ export const siteConfig: SiteConfig = {
       name: 'Sports Injury Massage Therapy',
       icon: 'HandHeart',
       summary:
-        'Targeted soft-tissue therapy in Bradford designed to ease muscular tension, support recovery from physical strain, and promote comfortable movement—adapted to your posture, sensitivity, and comfort levels.',
+        'Targeted soft-tissue therapy in Bradford designed to ease muscular tension, support recovery, and promote comfortable movement—adapted carefully to your body and comfort levels.',
       whoItsFor: [
-        'People with physical disabilities or chronic muscular tightness',
-        'Runners, lifters, and active locals managing post-training soreness',
-        'Desk workers with neck, shoulder, back, or calf stiffness',
+        'People with physical disabilities, mobility limitations, or chronic muscular tightness looking for attentive, adaptable soft-tissue care',
+        'Runners, lifters, and active locals managing post-training tension or minor soft-tissue strains',
+        'Desk workers and busy adults across Bradford experiencing neck, shoulder, back, or limb stiffness',
       ],
       whatToExpect: [
-        'Supportive pre-session check-in on symptoms and sensory/positioning preferences',
-        'Portable massage table set up in your space',
-        'Adjustable pressure with regular check-ins',
-        'Practical post-session mobility guidance',
+        'A supportive conversation around your symptoms, medical/injury history, comfort preferences, and any sensory or positioning needs',
+        'Thoughtful, adjustable massage techniques with regular check-ins on pressure and comfort',
+        'Practical ideas for pacing, gentle movement, and recovery between sessions',
       ],
-      ctaLabel: 'Enquire About Massage Therapy',
+      ctaLabel: 'Book Massage Therapy',
     },
     {
       id: 'training',
       name: 'Personal Training',
       icon: 'Dumbbell',
       summary:
-        'One-to-one strength, conditioning, and movement coaching tailored to your abilities, starting point, and everyday goals—away from loud, intimidating gym floors.',
+        'One-to-one strength, conditioning, and movement coaching in Bradford tailored to your abilities, starting point, and everyday goals.',
       whoItsFor: [
-        'People with disabilities or long-term health conditions seeking patient, adaptable coaching',
-        'Beginners or returners rebuilding confidence',
-        'Everyday movers working toward functional strength and stamina',
+        'People with disabilities or long-term health conditions seeking patient, adaptable coaching focused on functional strength, mobility, and confidence',
+        'Beginners or people returning after a long break who want a supportive, low-pressure environment away from crowded gym floors',
+        'Everyday movers and active individuals working toward specific strength, stamina, or movement goals',
       ],
       whatToExpect: [
-        'Relaxed initial chat covering goals, energy patterns, and adaptations',
-        'Mobile sessions using bodyweight, resistance, and portable kit suited to your space',
-        'Gradual progression adjusted as your schedule shifts',
+        'A relaxed initial chat covering your goals, current abilities, energy patterns, and any adaptations needed',
+        'Sessions paced around safe technique, gradual progression, and realistic recovery',
+        'Continuous adjustment as your confidence, strength, or daily demands shift',
       ],
-      ctaLabel: 'Enquire About Personal Training',
+      ctaLabel: 'Book Personal Training',
     },
     {
       id: 'integrated',
       name: 'Integrated Recovery & Training',
       icon: 'Activity',
       summary:
-        'A coordinated approach combining sports injury massage therapy and personal training so hands-on soft-tissue recovery and strength coaching work hand in hand.',
+        'A coordinated approach combining sports injury massage therapy and personal training so soft-tissue care and strength coaching work hand in hand.',
       whoItsFor: [
-        'Clients managing recurring muscular tightness or past setbacks who benefit from both recovery support and structured exercise',
-        'Individuals building long-term resilience with one joined-up plan',
+        'Clients managing recurring muscular tightness, past injuries, or demanding physical routines who benefit from both hands-on recovery and structured exercise',
+        'Individuals building consistency and resilience who want one joined-up plan across recovery and training',
       ],
       whatToExpect: [
-        'Coordinated planning across recovery and training sessions',
-        'Smart management of effort, fatigue, and recovery windows',
-        'Clear, ongoing adjustments as your body adapts',
+        'Joined-up planning across your massage and training sessions',
+        'Sensible pacing of effort and recovery so you can build progress without unnecessary setbacks',
+        'Clear, ongoing feedback as your body adapts',
       ],
-      ctaLabel: 'Enquire About Combined Support',
-      badge: 'Most Popular for Ongoing Progress',
+      ctaLabel: 'Enquire About Integrated Support',
     },
   ],
 
   approach: {
-    eyebrow: 'Our Approach',
-    title: 'Why we start mobile—and where we are heading',
+    eyebrow: 'About',
+    title: 'About TBD Fitness and Wellbeing',
+    subheadline:
+      'Inclusive sports injury massage therapy and personal training in Bradford and West Yorkshire, part of the Phillosophy2.0 Group.',
     paragraphs: [
-      'Launching as a mobile service across Bradford and West Yorkshire means we can remove the biggest hurdles straight away: no travel to arrange, no worrying about step-free access, and no anxiety about busy gym floors. We bring the treatment table or training kit to you.',
-      'Every client we work with now helps shape what comes next. Together we are building a local community that will guide the design of a permanent, purpose-built accessible facility under the Phillosophy2.0 Group—planned around real people’s needs from day one.',
+      'TBD Fitness and Wellbeing provides sports injury massage therapy and personal training in Bradford, operating as part of the Phillosophy2.0 Group.',
+      'We believe movement, strength, and soft-tissue care should be accessible to far more people than standard fitness spaces usually reach. Alongside active everyday movers, runners, and working adults across West Yorkshire, we are committed to supporting people with disabilities and other under-served groups who often face barriers—whether physical, sensory, financial, confidence-related, or scheduling—when trying to stay active or look after their bodies.',
+      'Hands-on sports massage can help ease tight, overworked muscles and support comfort, while adaptable personal training builds functional strength, balance, stamina, and confidence in daily life. Together, they offer a practical, steady way to feel more capable in your own skin.',
     ],
+    groupTitle: 'Part of the Phillosophy2.0 Group',
+    groupText:
+      'As part of the Phillosophy2.0 Group, our work is guided by a commitment to thoughtful habits, long-term wellbeing, and treating people as individuals rather than checkboxes. Progress looks different for every person, and we value steady, sustainable steps over quick fixes.',
+    principlesTitle: 'How We Work With You',
     principles: [
       {
         title: 'Access & Comfort First',
-        text: 'Before your first visit, share any mobility considerations, sensory preferences, communication needs, or home-space details so we prepare properly.',
+        text: 'Before your first session, we invite you to share any mobility considerations, sensory preferences, communication needs, or concerns so we can prepare properly.',
       },
       {
         title: 'Adaptable on the Day',
-        text: 'Energy, pain, spasticity, fatigue, or stiffness can fluctuate—we adapt session structure, positioning, and intensity to how you present on the day rather than forcing a rigid plan.',
+        text: 'Energy, pain, spasticity, fatigue, or stiffness can fluctuate—we adjust session structure and intensity around how you present on the day rather than forcing a rigid plan.',
       },
       {
         title: 'Respectful Scope & Collaboration',
-        text: 'Sports injury massage and personal training complement—rather than replace—GP, NHS, or specialist physiotherapy care. Where clinical assessment is needed, we communicate openly.',
+        text: 'Sports injury massage and personal training complement—rather than replace—GP, hospital, or specialist physiotherapy care. Where clinical input is needed or helpful alongside training, we communicate openly and work safely within scope.',
       },
     ],
+    ctaTitle: 'Want to discuss your needs before booking?',
+    ctaLabel: 'View Services & Contact Us',
   },
 
   steps: [
     {
-      title: 'Quick Access & Goal Chat',
-      text: 'Book a free 15-minute intro call or send a quick message about your goals, home space, and any access or sensory preferences.',
+      title: 'Get in Touch',
+      text: 'Tell us what feels comfortable, what you want to work toward, and any access, mobility, sensory, or communication needs.',
     },
     {
-      title: 'We Travel to You',
-      text: 'We bring portable massage or training equipment directly to your home or agreed local space in Bradford & West Yorkshire, leaving generous travel buffers so nothing feels rushed.',
+      title: 'Find the Right Fit',
+      text: 'We talk through your goals, current comfort levels, and starting point, and whether a standalone session or a combined plan makes the most sense.',
     },
     {
-      title: 'Tailored Session at Your Pace',
-      text: 'Every session starts with a quick check-in on how your body feels that day, progressing safely with zero pressure or judgement.',
+      title: 'A Session Built Around You',
+      text: 'Sessions are shaped around how your body moves, feels, and recovers on the day—with regular check-ins and no pressure.',
     },
   ],
 
   faqs: [
     {
-      question: 'Can sessions be adapted for physical or sensory disabilities and limited mobility?',
+      question: 'Can sessions be adapted for disabilities or limited mobility?',
       answer:
-        'Yes—adapting sessions is at the heart of what we do. Before we meet, we ask about mobility, positioning, sensory preferences (such as lighting, noise, or touch), communication needs, and any equipment you use. Massage can be given seated or in supported positions, and training can be done from a chair, bed, or standing, at whatever pace suits you on the day.',
+        'Yes. Exercises, positioning, pacing, and communication are tailored to your individual needs—feel free to share what helps most before you start.',
     },
     {
-      question: 'Do I need prior gym experience or a certain level of fitness to start?',
-      answer:
-        'Not at all. Many clients are complete beginners, returning after a long break, or have never felt comfortable in a gym. We start from where you are today, explain everything as we go, and build up gradually—there is no fitness test and no judgement.',
+      question: 'Do I need prior gym experience or a certain fitness level?',
+      answer: 'Not at all. Sessions start from where you are today and progress at a comfortable, realistic pace.',
     },
     {
-      question: 'Where do sessions take place, and how much space do I need at home?',
+      question: 'Do I need to be an athlete to book?',
       answer:
-        'Sessions take place in your home or an agreed local space, such as a community room. For massage we need room for a portable table (roughly 2m × 1.5m including space to move around it); for training, a clear area about the size of a yoga mat is usually enough. If space is tight, just tell us and we will plan around it.',
+        'No. Sessions are tailored to everyday movers, gym-goers, desk workers, and recreational or competitive athletes alike.',
     },
     {
-      question: 'Which areas of Bradford and West Yorkshire do you cover?',
-      answer:
-        'We cover Bradford (BD postcodes) and surrounding West Yorkshire areas, including places such as Shipley, Keighley, Bingley, and Pudsey. If you are unsure whether your area is included, send us your postcode in the enquiry form and we will confirm.',
+      question: 'Can I book just massage or just personal training?',
+      answer: 'Yes—each service is available standalone, or you can combine them based on what you need.',
     },
     {
-      question: 'Can I book a one-off sports massage, or do I have to commit to a block?',
-      answer:
-        'You can book a single session—there is no obligation to commit to a block. Some clients prefer regular sessions for ongoing support, and we are happy to talk through options once we know what you would like to achieve.',
+      question: 'Where are sessions held?',
+      answer: '', // filled from sessionLocation / sessionLocationFallback below
     },
     {
-      question: 'How do your services fit alongside GP or physiotherapy treatment?',
+      question: 'How do your services fit alongside GP or physiotherapy care?',
       answer:
-        'Sports injury massage and personal training complement medical and physiotherapy care—they do not replace it. We do not diagnose conditions. If you are under the care of a GP, hospital team, or physiotherapist, we are happy to work within their guidance, and if anything suggests you need a clinical assessment, we will tell you openly and pause until you have been seen.',
+        'Sports injury massage and personal training complement—rather than replace—GP, hospital, or specialist physiotherapy care. Where signs or symptoms point toward a need for medical assessment, we communicate that openly and work safely within scope.',
     },
   ],
 
   booking: {
-    title: 'Book a session or ask a question first',
-    intro: 'Pick a time directly, or send a message if you would like to talk things through before booking.',
-    calendarTitle: 'Book directly online',
-    calendarText:
-      'Choose a free 15-minute intro call or a full session at a time that suits you. You will receive a confirmation email with everything you need.',
-    formTitle: 'Pre-Booking & Access Enquiry',
+    title: 'Looking for Supportive Training or Massage in Bradford?',
+    intro:
+      'Tell us what feels comfortable, what you want to work toward, and any access or communication needs—we will help you take a practical first step.',
+    calendarTitle: 'Book online',
+    calendarText: 'Choose a time that suits you.',
+    formTitle: 'Get in Touch',
     formIntro:
-      'Not sure which service fits, or want to chat through mobility, sensory, or home-space details before booking? Send a message below.',
+      'Not sure which service fits, or want to talk through venue, mobility, or sensory considerations before booking? Send us a message.',
     notSureOption: 'Not sure yet — I’d like a quick chat',
   },
 
   footer: {
     attribution: 'TBD Fitness and Wellbeing — Proudly part of the Phillosophy2.0 Group.',
-    coverage: 'Mobile Sports Injury Massage Therapy & Personal Training across Bradford & West Yorkshire.',
+    coverage: 'Sports Injury Massage Therapy & Personal Training in Bradford & West Yorkshire.',
     scopeNotice:
       'Sports injury massage therapy and personal training support physical conditioning, mobility, and soft-tissue recovery. They complement—and do not replace—medical diagnosis, GP advice, or specialist physiotherapy.',
   },
@@ -313,3 +355,27 @@ export function unwrap(value: string): string {
 export function telHref(phone: string): string {
   return `tel:${unwrap(phone).replace(/[^\d+]/g, '')}`;
 }
+
+/** Public text for where sessions happen: never shows an unfilled placeholder. */
+export function sessionLocationText(): string {
+  return isPlaceholder(siteConfig.sessionLocation)
+    ? siteConfig.sessionLocationFallback
+    : siteConfig.sessionLocation;
+}
+
+/** Contact channels that have real values; placeholders are left off the page. */
+export function liveContacts() {
+  const c = siteConfig;
+  return {
+    email: isPlaceholder(c.contactEmail) ? null : c.contactEmail,
+    phone: isPlaceholder(c.contactPhone) ? null : c.contactPhone,
+    whatsapp: isPlaceholder(c.whatsappLink) ? null : c.whatsappLink,
+    instagram: isPlaceholder(c.instagramUrl) || isPlaceholder(c.instagramHandle) ? null : { url: c.instagramUrl, handle: c.instagramHandle },
+    hours: isPlaceholder(c.serviceHours) ? null : c.serviceHours,
+    areas: isPlaceholder(c.servicePostcodes) ? null : c.servicePostcodes,
+  };
+}
+
+// The "Where are sessions held?" answer always reflects the current location setting.
+const whereFaq = siteConfig.faqs.find((f) => f.question === 'Where are sessions held?');
+if (whereFaq) whereFaq.answer = sessionLocationText();

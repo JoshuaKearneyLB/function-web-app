@@ -1,7 +1,11 @@
 # TBD Fitness & Wellbeing — website
 
-Static, zero-running-cost landing page for a mobile sports injury massage and inclusive personal
-training service across Bradford & West Yorkshire (part of the Phillosophy2.0 Group).
+Static, zero-running-cost landing page for an inclusive sports injury massage therapy and personal
+training service in Bradford & West Yorkshire (part of the Phillosophy2.0 Group).
+
+Page copy follows Phil's business overview document (the Bradford & West Yorkshire version). Anything
+it leaves undecided (session location, contact details, hours, pricing) stays a placeholder and is
+not claimed on the page.
 
 Astro (static output) · TypeScript strict · Tailwind CSS v4 · lucide-astro icons · ~2 KB of vanilla JS.
 
@@ -22,16 +26,22 @@ replace the whole value (brackets included) and rebuild.
 | Field | Effect when filled in |
 | --- | --- |
 | `businessName` / `businessNameDisplay` | Page title, logo, footer, structured data |
-| `contactEmail`, `contactPhone`, `whatsappLink`, `instagramUrl` / `instagramHandle` | Contact links (placeholders are kept out of the JSON-LD schema) |
-| `calComBookingUrl` | Replaces the "coming soon" box with the live Cal.com booking page in an iframe, and shows **Open Booking Calendar** |
-| `web3FormsAccessKey` | Connects the enquiry form. Until then, submitting shows an honest "not connected yet" message and sends nothing |
-| `servicePostcodes`, `serviceHours` | Contact card |
+| `sessionLocation` | Where sessions happen (studio / mobile / partner gym), shown in the contact card and the "Where are sessions held?" FAQ. Until set, a neutral "we are finalising session locations" line is shown |
+| `contactEmail`, `contactPhone`, `whatsappLink`, `instagramUrl` / `instagramHandle` | Contact links. Each one is left off the page entirely until it is filled in |
+| `calComBookingUrl` | Adds an online booking card with the live Cal.com page in an iframe and an **Open Booking Calendar** button. Hidden until set |
+| `web3FormsAccessKey` | Connects the enquiry form. Until then, submitting shows an honest "not switched on yet" message and sends nothing |
+| `servicePostcodes`, `serviceHours` | Contact card (hidden until set) |
 
 Also update `site` in `astro.config.mjs` to the live domain (canonical and OpenGraph URLs).
 
 Get a free Web3Forms access key at web3forms.com (the key is public by design; submissions go to the email it is registered to).
 
-## Deploy to Cloudflare Pages
+## Deploy
+
+Live on Vercel (project `tbd-fitness-wellbeing`): framework Astro, build command `npm run build`,
+output directory `dist`, root directory `tbd-fitness-wellbeing` while this folder is inside a larger repo.
+
+### Cloudflare Pages (alternative)
 
 Connect the repository in Cloudflare Pages with: build command `npm run build`, output directory `dist`,
 root directory `tbd-fitness-wellbeing` (if this folder stays inside a larger repo), Node 22.23+.

@@ -6,12 +6,14 @@ import MessageCircle from 'lucide-astro/MessageCircle';
 import Clock from 'lucide-astro/Clock';
 import MapPin from 'lucide-astro/MapPin';
 import Send from 'lucide-astro/Send';
-import { siteConfig, isPlaceholder, unwrap, telHref } from '../config/site';
+import { siteConfig, isPlaceholder, unwrap, telHref, liveContacts, sessionLocationText } from '../config/site';
 
 const { booking } = siteConfig;
 const calendarReady = !isPlaceholder(siteConfig.calComBookingUrl);
 const calendarUrl = unwrap(siteConfig.calComBookingUrl);
 const formReady = !isPlaceholder(siteConfig.web3FormsAccessKey);
+const contacts = liveContacts();
+const locationText = sessionLocationText();
 const field =
   'motion-ok mt-2 block min-h-[48px] w-full rounded-lg border border-line-strong bg-surface px-4 py-3 text-[1.0625rem] text-ink placeholder:text-ink-muted focus-visible:border-brand';
 const label = 'block font-medium text-ink';
@@ -26,40 +28,22 @@ const label = 'block font-medium text-ink';
     </div>
 
     <div class="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
-      <!-- Left: direct calendar booking + quick contact -->
+      <!-- Left: online booking (only once a real booking link exists) + contact details that are confirmed -->
       <div class="space-y-6 lg:col-span-5">
-        <div class="rounded-2xl border border-line bg-surface p-7 shadow-card">
-          <h3 class="flex items-center gap-3">
-            <Calendar size={24} class="text-brand" aria-hidden="true" />
-            {booking.calendarTitle}
-          </h3>
-          <p class="mt-3 text-ink-muted">{booking.calendarText}</p>
-
-          {
-            calendarReady ? (
+        {
+          calendarReady && (
+            <div class="rounded-2xl border border-line bg-surface p-7 shadow-card">
+              <h3 class="flex items-center gap-3">
+                <Calendar size={24} class="text-brand" aria-hidden="true" />
+                {booking.calendarTitle}
+              </h3>
+              <p class="mt-3 text-ink-muted">{booking.calendarText}</p>
               <iframe
                 src={calendarUrl}
                 title="Online booking calendar"
                 loading="lazy"
                 class="mt-5 h-[560px] w-full rounded-xl border border-line"
               />
-            ) : (
-              <div
-                class="mt-5 flex min-h-[200px] flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line-strong bg-page p-6 text-center"
-                data-placeholder="calcom-embed"
-              >
-                <Calendar size={32} class="text-ink-muted" aria-hidden="true" />
-                <p class="font-semibold text-ink">Online calendar coming soon</p>
-                <p class="text-sm text-ink-muted">
-                  The live Cal.com booking widget appears here once <code>[BOOKING_LINK]</code> is added in{' '}
-                  <code>src/config/site.ts</code>.
-                </p>
-              </div>
-            )
-          }
-
-          {
-            calendarReady ? (
               <a
                 href={calendarUrl}
                 target="_blank"
@@ -69,62 +53,76 @@ const label = 'block font-medium text-ink';
                 Open Booking Calendar
                 <span class="sr-only">(opens in a new tab)</span>
               </a>
-            ) : (
-              <a
-                href="#access-form"
-                data-focus-form
-                class="motion-ok mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-hover"
-              >
-                Send an enquiry instead
-              </a>
-            )
-          }
-        </div>
+            </div>
+          )
+        }
 
         <div class="rounded-2xl border border-line bg-surface p-7 shadow-card">
-          <h3>Contact us directly</h3>
+          <h3>Contact &amp; location</h3>
           <ul class="mt-4 space-y-1">
-            <li>
-              <a
-                href={`mailto:${unwrap(siteConfig.contactEmail)}`}
-                class="motion-ok flex min-h-[48px] items-center gap-3 rounded-lg px-2 text-ink hover:bg-tint"
-              >
-                <Mail size={22} class="shrink-0 text-brand" aria-hidden="true" />
-                <span><span class="sr-only">Email: </span>{siteConfig.contactEmail}</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={telHref(siteConfig.contactPhone)}
-                class="motion-ok flex min-h-[48px] items-center gap-3 rounded-lg px-2 text-ink hover:bg-tint"
-              >
-                <Phone size={22} class="shrink-0 text-brand" aria-hidden="true" />
-                <span><span class="sr-only">Phone: </span>{siteConfig.contactPhone}</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={unwrap(siteConfig.whatsappLink)}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="motion-ok flex min-h-[48px] items-center gap-3 rounded-lg px-2 text-ink hover:bg-tint"
-              >
-                <MessageCircle size={22} class="shrink-0 text-brand" aria-hidden="true" />
-                <span>Message on WhatsApp <span class="sr-only">(opens in a new tab)</span></span>
-              </a>
-            </li>
-            <li class="flex min-h-[48px] items-center gap-3 px-2 text-ink">
-              <Clock size={22} class="shrink-0 text-brand" aria-hidden="true" />
-              <span><span class="sr-only">Service hours: </span>{siteConfig.serviceHours}</span>
-            </li>
+            {
+              contacts.email && (
+                <li>
+                  <a
+                    href={`mailto:${contacts.email}`}
+                    class="motion-ok flex min-h-[48px] items-center gap-3 rounded-lg px-2 text-ink hover:bg-tint"
+                  >
+                    <Mail size={22} class="shrink-0 text-brand" aria-hidden="true" />
+                    <span><span class="sr-only">Email: </span>{contacts.email}</span>
+                  </a>
+                </li>
+              )
+            }
+            {
+              contacts.phone && (
+                <li>
+                  <a
+                    href={telHref(contacts.phone)}
+                    class="motion-ok flex min-h-[48px] items-center gap-3 rounded-lg px-2 text-ink hover:bg-tint"
+                  >
+                    <Phone size={22} class="shrink-0 text-brand" aria-hidden="true" />
+                    <span><span class="sr-only">Phone: </span>{contacts.phone}</span>
+                  </a>
+                </li>
+              )
+            }
+            {
+              contacts.whatsapp && (
+                <li>
+                  <a
+                    href={contacts.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="motion-ok flex min-h-[48px] items-center gap-3 rounded-lg px-2 text-ink hover:bg-tint"
+                  >
+                    <MessageCircle size={22} class="shrink-0 text-brand" aria-hidden="true" />
+                    <span>Message on WhatsApp <span class="sr-only">(opens in a new tab)</span></span>
+                  </a>
+                </li>
+              )
+            }
+            {
+              contacts.hours && (
+                <li class="flex min-h-[48px] items-center gap-3 px-2 text-ink">
+                  <Clock size={22} class="shrink-0 text-brand" aria-hidden="true" />
+                  <span><span class="sr-only">Service hours: </span>{contacts.hours}</span>
+                </li>
+              )
+            }
             <li class="flex min-h-[48px] items-start gap-3 px-2 py-3 text-ink">
               <MapPin size={22} class="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
               <span>
-                Mobile across {siteConfig.locationShort}
-                <span class="block text-[0.9375rem] text-ink-muted">{siteConfig.servicePostcodes}</span>
+                {siteConfig.locationShort}
+                <span class="block text-[0.9375rem] text-ink-muted">{locationText}</span>
+                {contacts.areas && <span class="block text-[0.9375rem] text-ink-muted">{contacts.areas}</span>}
               </span>
             </li>
           </ul>
+          {
+            !contacts.email && !contacts.phone && !contacts.whatsapp && (
+              <p class="mt-4 px-2 text-[0.9375rem] text-ink-muted">Email and phone details will be added here shortly.</p>
+            )
+          }
         </div>
       </div>
 
@@ -173,7 +171,7 @@ const label = 'block font-medium text-ink';
                 name="area"
                 type="text"
                 autocomplete="postal-code"
-                placeholder="e.g. BD9, Shipley, Keighley"
+                placeholder="e.g. BD9 or Shipley"
                 required
                 class={field}
               />
@@ -235,7 +233,7 @@ const label = 'block font-medium text-ink';
     });
   });
 
-  // "Ask About Access Needs" style links move focus into the form after scrolling.
+  // Links marked data-focus-form move focus into the form after scrolling.
   document.querySelectorAll<HTMLAnchorElement>('a[data-focus-form]').forEach((link) => {
     link.addEventListener('click', () => {
       window.setTimeout(() => document.getElementById('name')?.focus({ preventScroll: true }), 350);
@@ -303,7 +301,7 @@ const label = 'block font-medium text-ink';
     if (form.dataset.formReady !== 'true') {
       showStatus(
         'error',
-        'The enquiry form is not connected yet. Please contact us by email, phone or WhatsApp in the meantime.',
+        'Sorry, online enquiries are not switched on yet. Please check back soon.',
       );
       return;
     }

@@ -27,8 +27,7 @@ const { hero } = siteConfig;
           <ArrowRight size={20} aria-hidden="true" />
         </a>
         <a
-          href="#access-form"
-          data-focus-form
+          href="#services"
           class="motion-ok inline-flex min-h-[52px] items-center justify-center rounded-lg border-2 border-brand bg-surface px-6 font-semibold text-brand hover:bg-tint"
         >
           {hero.secondaryCta}
@@ -36,25 +35,24 @@ const { hero } = siteConfig;
       </div>
     </div>
 
-    <!-- "Session Snapshot" illustration card built from HTML/SVG, no stock photos. -->
+    <!-- Session card built from HTML/SVG, no stock photos. -->
     <div class="lg:col-span-5">
       <div class="relative rounded-2xl border border-line bg-surface p-7 shadow-card sm:p-8">
         <div class="flex items-center justify-between gap-4">
           <h2 class="text-xl sm:text-2xl">{hero.snapshotTitle}</h2>
-          <span class="rounded-full bg-tint px-3 py-1 text-sm font-semibold text-brand">Home visit</span>
+          <span class="rounded-full bg-tint px-3 py-1 text-sm font-semibold text-brand">{hero.snapshotChip}</span>
         </div>
 
         <svg viewBox="0 0 320 120" class="mt-6 w-full" aria-hidden="true" focusable="false">
           <rect x="1" y="1" width="318" height="118" rx="14" fill="#EEF5F6" stroke="#CBD5E1"></rect>
-          <!-- house outline -->
-          <path d="M36 86V56l28-22 28 22v30z" fill="#FFFFFF" stroke="#0F4C5C" stroke-width="3" stroke-linejoin="round"></path>
-          <rect x="56" y="64" width="16" height="22" rx="3" fill="#0F4C5C"></rect>
-          <!-- route -->
-          <path d="M100 74c40 0 50-34 92-34s52 34 92 34" fill="none" stroke="#C85A32" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"></path>
-          <!-- kit bag -->
-          <rect x="236" y="58" width="56" height="34" rx="8" fill="#FFFFFF" stroke="#0F4C5C" stroke-width="3"></rect>
-          <path d="M252 58v-6a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v6" fill="none" stroke="#0F4C5C" stroke-width="3"></path>
-          <path d="M264 66v18M255 75h18" stroke="#C85A32" stroke-width="3" stroke-linecap="round"></path>
+          <!-- recovery → training → steady progress -->
+          <path d="M40 88 C 90 88, 110 60, 160 60 S 240 32, 280 32" fill="none" stroke="#C85A32" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"></path>
+          <circle cx="40" cy="88" r="14" fill="#FFFFFF" stroke="#0F4C5C" stroke-width="3"></circle>
+          <path d="M34 88h12M40 82v12" stroke="#0F4C5C" stroke-width="3" stroke-linecap="round"></path>
+          <circle cx="160" cy="60" r="14" fill="#FFFFFF" stroke="#0F4C5C" stroke-width="3"></circle>
+          <path d="M152 60h16M152 55v10M168 55v10" stroke="#0F4C5C" stroke-width="3" stroke-linecap="round"></path>
+          <circle cx="280" cy="32" r="14" fill="#0F4C5C"></circle>
+          <path d="M273 32l5 5 9-10" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
         </svg>
 
         <ul class="mt-6 space-y-4">

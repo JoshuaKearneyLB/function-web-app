@@ -2,8 +2,11 @@
 import Mail from 'lucide-astro/Mail';
 import Phone from 'lucide-astro/Phone';
 import Instagram from 'lucide-astro/Instagram';
+import Send from 'lucide-astro/Send';
 import Logo from './Logo.astro';
-import { siteConfig, unwrap, telHref } from '../config/site';
+import { siteConfig, unwrap, telHref, liveContacts } from '../config/site';
+
+const contacts = liveContacts();
 
 const year = new Date().getFullYear();
 const linkClass = 'motion-ok inline-flex min-h-[48px] min-w-[48px] items-center gap-2 rounded-lg text-white underline-offset-4 hover:underline';
@@ -36,20 +39,37 @@ const linkClass = 'motion-ok inline-flex min-h-[48px] min-w-[48px] items-center 
     <div class="md:col-span-4">
       <h2 class="text-lg font-semibold text-white">Get in touch</h2>
       <ul class="mt-3">
+        {
+          contacts.email && (
+            <li>
+              <a href={`mailto:${contacts.email}`} class={linkClass}>
+                <Mail size={20} aria-hidden="true" /><span class="sr-only">Email: </span>{contacts.email}
+              </a>
+            </li>
+          )
+        }
+        {
+          contacts.phone && (
+            <li>
+              <a href={telHref(contacts.phone)} class={linkClass}>
+                <Phone size={20} aria-hidden="true" /><span class="sr-only">Phone: </span>{contacts.phone}
+              </a>
+            </li>
+          )
+        }
+        {
+          contacts.instagram && (
+            <li>
+              <a href={contacts.instagram.url} target="_blank" rel="noopener noreferrer" class={linkClass}>
+                <Instagram size={20} aria-hidden="true" /><span class="sr-only">Instagram: </span>{contacts.instagram.handle}
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          )
+        }
         <li>
-          <a href={`mailto:${unwrap(siteConfig.contactEmail)}`} class={linkClass}>
-            <Mail size={20} aria-hidden="true" /><span class="sr-only">Email: </span>{siteConfig.contactEmail}
-          </a>
-        </li>
-        <li>
-          <a href={telHref(siteConfig.contactPhone)} class={linkClass}>
-            <Phone size={20} aria-hidden="true" /><span class="sr-only">Phone: </span>{siteConfig.contactPhone}
-          </a>
-        </li>
-        <li>
-          <a href={unwrap(siteConfig.instagramUrl)} target="_blank" rel="noopener noreferrer" class={linkClass}>
-            <Instagram size={20} aria-hidden="true" /><span class="sr-only">Instagram: </span>{siteConfig.instagramHandle}
-            <span class="sr-only">(opens in a new tab)</span>
+          <a href="#access-form" data-focus-form class={linkClass}>
+            <Send size={20} aria-hidden="true" />Send us a message
           </a>
         </li>
       </ul>
