@@ -1,0 +1,39 @@
+---
+import { siteConfig } from '../config/site';
+---
+
+<section id="faq" aria-labelledby="faq-title" class="border-y border-line bg-tint">
+  <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24">
+    <p class="font-semibold uppercase tracking-wider text-accent-text">FAQ</p>
+    <h2 id="faq-title" class="mt-2">Questions people often ask</h2>
+
+    <!-- Native <details>/<summary>: works without JavaScript and with keyboards and screen readers. -->
+    <div class="mt-10 space-y-4">
+      {
+        siteConfig.faqs.map((faq) => (
+          <details class="group rounded-2xl border border-line bg-surface shadow-card">
+            <summary class="motion-ok flex min-h-[48px] items-center justify-between gap-4 rounded-2xl px-6 py-4 font-heading text-[1.0625rem] font-semibold text-ink hover:bg-page">
+              <span>{faq.question}</span>
+              <svg
+                class="faq-chevron h-6 w-6 shrink-0 text-brand"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <div class="px-6 pb-6">
+              <p class="text-ink-muted">{faq.answer}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

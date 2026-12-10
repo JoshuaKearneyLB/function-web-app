@@ -1,0 +1,29 @@
+---
+import House from 'lucide-astro/House';
+import Accessibility from 'lucide-astro/Accessibility';
+import ShieldCheck from 'lucide-astro/ShieldCheck';
+import { siteConfig } from '../config/site';
+
+const icons = [House, Accessibility, ShieldCheck];
+---
+
+<section aria-label="Why people choose us" class="border-y border-line bg-tint">
+  <ul class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
+    {
+      siteConfig.trust.map((item, i) => {
+        const Icon = icons[i] ?? ShieldCheck;
+        return (
+          <li class="flex items-start gap-4">
+            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface text-brand shadow-card">
+              <Icon size={24} aria-hidden="true" />
+            </span>
+            <div>
+              <h2 class="text-lg font-semibold">{item.title}</h2>
+              <p class="mt-1 text-ink-muted">{item.text}</p>
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>

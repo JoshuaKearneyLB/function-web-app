@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+
+/*
+ * Brand tokens. The values match the design brief, with two documented
+ * accessibility adjustments so all body text meets WCAG AAA (7:1):
+ *  - --text-secondary #475569 measures 6.9:1 on the tint band, so it is
+ *    darkened to #425066 (7.4:1 on tint, 7.8:1 on page, 8.2:1 on white).
+ *  - --accent-warm #C85A32 is only 4.0:1 on the page background, so it is
+ *    used for decorative graphics only; terracotta TEXT uses
+ *    --accent-warm-text #853718 (7.4:1 on tint, 7.8:1 on page).
+ */
+:root {
+  --bg-page: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-tint: #eef5f6;
+  --brand-primary: #0f4c5c;
+  --brand-primary-hover: #0a3642;
+  --accent-warm: #c85a32;
+  --accent-warm-text: #853718;
+  --text-primary: #1e293b;
+  --text-secondary: #425066;
+  --border-subtle: #cbd5e1;
+  --border-card: #e2e8f0;
+  --shadow-card: 0 1px 3px rgba(15, 76, 92, 0.06);
+}
+
+@theme inline {
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-tint: var(--bg-tint);
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-primary-hover);
+  --color-accent: var(--accent-warm);
+  --color-accent-text: var(--accent-warm-text);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+  --color-line: var(--border-card);
+  --color-line-strong: var(--border-subtle);
+  --font-heading: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: var(--shadow-card);
+}
+
+@layer base {
+  html {
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem; /* keep anchored headings clear of the sticky header */
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 1.0625rem; /* 17px minimum body size */
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--text-primary);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  p,
+  li {
+    max-width: 65ch;
+  }
+
+  /* High-contrast keyboard focus ring on everything focusable. */
+  :focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Dark surfaces get a light ring so focus stays visible. */
+  .on-dark :focus-visible,
+  .bg-brand:focus-visible {
+    outline-color: var(--bg-page);
+    box-shadow: 0 0 0 4px var(--brand-primary);
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* Motion is opt-in: only users who have not asked for reduced motion get it. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .motion-ok {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+  }
+
+  details[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-chevron {
+    transition: transform 180ms ease-out;
+  }
+}
+
+/* Without the transition the chevron still flips, just instantly. */
+@media (prefers-reduced-motion: reduce) {
+  details[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}

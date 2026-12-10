@@ -1,0 +1,76 @@
+---
+import MapPin from 'lucide-astro/MapPin';
+import CircleCheck from 'lucide-astro/CircleCheck';
+import ArrowRight from 'lucide-astro/ArrowRight';
+import { siteConfig } from '../config/site';
+
+const { hero } = siteConfig;
+---
+
+<section id="top" aria-labelledby="hero-title" class="relative overflow-hidden">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:py-24">
+    <div class="lg:col-span-7">
+      <p
+        class="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-line bg-surface px-4 text-[0.9375rem] font-semibold text-accent-text"
+      >
+        <MapPin size={18} aria-hidden="true" />
+        {hero.eyebrow}
+      </p>
+      <h1 id="hero-title" class="mt-6">{hero.headline}</h1>
+      <p class="mt-6 text-lg text-ink-muted">{hero.subheadline}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a
+          href="#book"
+          class="motion-ok inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-brand px-6 font-semibold text-white hover:bg-brand-hover"
+        >
+          {hero.primaryCta}
+          <ArrowRight size={20} aria-hidden="true" />
+        </a>
+        <a
+          href="#access-form"
+          data-focus-form
+          class="motion-ok inline-flex min-h-[52px] items-center justify-center rounded-lg border-2 border-brand bg-surface px-6 font-semibold text-brand hover:bg-tint"
+        >
+          {hero.secondaryCta}
+        </a>
+      </div>
+    </div>
+
+    <!-- "Session Snapshot" illustration card built from HTML/SVG, no stock photos. -->
+    <div class="lg:col-span-5">
+      <div class="relative rounded-2xl border border-line bg-surface p-7 shadow-card sm:p-8">
+        <div class="flex items-center justify-between gap-4">
+          <h2 class="text-xl sm:text-2xl">{hero.snapshotTitle}</h2>
+          <span class="rounded-full bg-tint px-3 py-1 text-sm font-semibold text-brand">Home visit</span>
+        </div>
+
+        <svg viewBox="0 0 320 120" class="mt-6 w-full" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="318" height="118" rx="14" fill="#EEF5F6" stroke="#CBD5E1"></rect>
+          <!-- house outline -->
+          <path d="M36 86V56l28-22 28 22v30z" fill="#FFFFFF" stroke="#0F4C5C" stroke-width="3" stroke-linejoin="round"></path>
+          <rect x="56" y="64" width="16" height="22" rx="3" fill="#0F4C5C"></rect>
+          <!-- route -->
+          <path d="M100 74c40 0 50-34 92-34s52 34 92 34" fill="none" stroke="#C85A32" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"></path>
+          <!-- kit bag -->
+          <rect x="236" y="58" width="56" height="34" rx="8" fill="#FFFFFF" stroke="#0F4C5C" stroke-width="3"></rect>
+          <path d="M252 58v-6a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v6" fill="none" stroke="#0F4C5C" stroke-width="3"></path>
+          <path d="M264 66v18M255 75h18" stroke="#C85A32" stroke-width="3" stroke-linecap="round"></path>
+        </svg>
+
+        <ul class="mt-6 space-y-4">
+          {
+            hero.snapshotPoints.map((point) => (
+              <li class="flex items-start gap-3">
+                <CircleCheck size={24} class="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+                <span class="font-medium text-ink">{point}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-6 border-t border-line pt-5 text-[0.9375rem] text-ink-muted">
+          Covering {siteConfig.locationShort}.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

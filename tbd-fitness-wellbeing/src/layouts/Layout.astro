@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import { siteConfig, isPlaceholder, unwrap } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = siteConfig.seo.title, description = siteConfig.seo.description } = Astro.props;
+const brand = unwrap(siteConfig.businessName);
+const pageTitle = `${title} | ${brand}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+
+// LocalBusiness structured data. Placeholder values are left out so search
+// engines never index "[07XXX XXXXXX]"-style tokens.
+const real = (v: string) => (isPlaceholder(v) ? undefined : v);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'HealthAndBeautyBusiness',
+  name: brand,
+  description,
+  url: canonical,
+  slogan: siteConfig.tagline,
+  parentOrganization: { '@type': 'Organization', name: siteConfig.parentGroup },
+  email: real(siteConfig.contactEmail),
+  telephone: real(siteConfig.contactPhone),
+  sameAs: real(siteConfig.instagramUrl) ? [siteConfig.instagramUrl] : undefined,
+  areaServed: [
+    { '@type': 'City', name: 'Bradford' },
+    { '@type': 'AdministrativeArea', name: 'West Yorkshire' },
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Bradford',
+    addressRegion: 'West Yorkshire',
+    addressCountry: 'GB',
+  },
+  makesOffer: siteConfig.services.map((s) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: s.name, description: s.summary },
+  })),
+};
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#FAF9F6" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content={brand} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class="min-h-screen bg-page font-body text-ink antialiased">
+    <a
+      href="#main"
+      class="skip-link inline-flex min-h-[48px] items-center rounded-lg bg-brand px-5 font-medium text-white"
+    >
+      Skip to main content
+    </a>
+    <slot />
+  </body>
+</html>

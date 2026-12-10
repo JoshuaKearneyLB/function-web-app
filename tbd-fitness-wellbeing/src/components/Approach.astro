@@ -1,0 +1,38 @@
+---
+import Accessibility from 'lucide-astro/Accessibility';
+import Route from 'lucide-astro/Route';
+import HeartHandshake from 'lucide-astro/HeartHandshake';
+import { siteConfig } from '../config/site';
+
+const { approach } = siteConfig;
+const icons = [Accessibility, Route, HeartHandshake];
+---
+
+<section id="approach" aria-labelledby="approach-title" class="border-y border-line bg-tint">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <p class="font-semibold uppercase tracking-wider text-accent-text">{approach.eyebrow}</p>
+      <h2 id="approach-title" class="mt-2">{approach.title}</h2>
+      {approach.paragraphs.map((p) => <p class="mt-5 text-ink-muted">{p}</p>)}
+    </div>
+
+    <ul class="space-y-5 lg:col-span-7">
+      {
+        approach.principles.map((principle, i) => {
+          const Icon = icons[i] ?? HeartHandshake;
+          return (
+            <li class="flex gap-5 rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-7">
+              <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tint text-brand">
+                <Icon size={24} aria-hidden="true" />
+              </span>
+              <div>
+                <h3>{principle.title}</h3>
+                <p class="mt-2 text-ink-muted">{principle.text}</p>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>

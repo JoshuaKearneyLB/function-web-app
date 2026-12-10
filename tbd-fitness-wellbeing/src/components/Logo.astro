@@ -1,0 +1,44 @@
+---
+import { siteConfig } from '../config/site';
+
+interface Props {
+  /** Use light text when the logo sits on the dark teal footer. */
+  tone?: 'default' | 'light';
+  href?: string;
+}
+
+const { tone = 'default', href = '#top' } = Astro.props;
+const light = tone === 'light';
+---
+
+<a
+  href={href}
+  class="inline-flex min-h-[48px] items-center gap-3 rounded-lg"
+  aria-label={`${siteConfig.businessNameDisplay}, part of the ${siteConfig.parentGroup} — back to top`}
+>
+  <!-- Geometric arch (support) with a rising movement line (progress). -->
+  <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false" class="shrink-0">
+    <rect width="44" height="44" rx="11" fill={light ? '#FAF9F6' : '#0F4C5C'}></rect>
+    <path
+      d="M11 34V22a11 11 0 0 1 22 0v12"
+      fill="none"
+      stroke={light ? '#0F4C5C' : '#FAF9F6'}
+      stroke-width="3.5"
+      stroke-linecap="round"></path>
+    <path
+      d="M16.5 29.5l5-5.5 3.5 2.75 5.5-7"
+      fill="none"
+      stroke={light ? '#C85A32' : '#E9A486'}
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+  </svg>
+  <span class="flex flex-col leading-tight">
+    <span class:list={['font-heading text-[1.0625rem] font-bold tracking-tight', light ? 'text-white' : 'text-ink']}>
+      {siteConfig.businessNameDisplay}
+    </span>
+    <span class:list={['text-[0.8125rem] font-medium', light ? 'text-[#D8E7EA]' : 'text-ink-muted']}>
+      Part of the {siteConfig.parentGroup}
+    </span>
+  </span>
+</a>

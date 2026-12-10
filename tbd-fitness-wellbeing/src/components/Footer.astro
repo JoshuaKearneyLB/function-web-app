@@ -1,0 +1,65 @@
+---
+import Mail from 'lucide-astro/Mail';
+import Phone from 'lucide-astro/Phone';
+import Instagram from 'lucide-astro/Instagram';
+import Logo from './Logo.astro';
+import { siteConfig, unwrap, telHref } from '../config/site';
+
+const year = new Date().getFullYear();
+const linkClass = 'motion-ok inline-flex min-h-[48px] min-w-[48px] items-center gap-2 rounded-lg text-white underline-offset-4 hover:underline';
+---
+
+<footer class="on-dark bg-brand text-white">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <Logo tone="light" />
+      <p class="mt-4 font-heading text-lg font-semibold">{siteConfig.tagline}</p>
+      <p class="mt-3 text-[#E3EEF0]">{siteConfig.footer.attribution}</p>
+      <p class="mt-2 text-[#E3EEF0]">{siteConfig.footer.coverage}</p>
+    </div>
+
+    <nav aria-label="Footer" class="md:col-span-3">
+      <h2 class="text-lg font-semibold text-white">Explore</h2>
+      <ul class="mt-3">
+        {
+          [...siteConfig.nav, { label: 'Book a Session', href: '#book' }].map((link) => (
+            <li>
+              <a href={link.href} class={linkClass}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="md:col-span-4">
+      <h2 class="text-lg font-semibold text-white">Get in touch</h2>
+      <ul class="mt-3">
+        <li>
+          <a href={`mailto:${unwrap(siteConfig.contactEmail)}`} class={linkClass}>
+            <Mail size={20} aria-hidden="true" /><span class="sr-only">Email: </span>{siteConfig.contactEmail}
+          </a>
+        </li>
+        <li>
+          <a href={telHref(siteConfig.contactPhone)} class={linkClass}>
+            <Phone size={20} aria-hidden="true" /><span class="sr-only">Phone: </span>{siteConfig.contactPhone}
+          </a>
+        </li>
+        <li>
+          <a href={unwrap(siteConfig.instagramUrl)} target="_blank" rel="noopener noreferrer" class={linkClass}>
+            <Instagram size={20} aria-hidden="true" /><span class="sr-only">Instagram: </span>{siteConfig.instagramHandle}
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/20">
+    <div class="mx-auto max-w-6xl space-y-3 px-4 py-8 text-[0.9375rem] text-[#E3EEF0] sm:px-6">
+      <p><strong class="text-white">Scope of practice:</strong> {siteConfig.footer.scopeNotice}</p>
+      <p>© {year} {unwrap(siteConfig.businessName)}. Part of the {siteConfig.parentGroup}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
