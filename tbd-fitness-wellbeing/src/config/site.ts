@@ -145,9 +145,9 @@ export const siteConfig: SiteConfig = {
 
   hero: {
     eyebrow: 'Bradford & West Yorkshire',
-    headline: 'Inclusive Strength & Recovery in Bradford. Built Around You.',
+    headline: 'Recover Smarter. Train Stronger.',
     subheadline:
-      'Sports injury massage therapy and personalised training in Bradford and West Yorkshire from TBD Fitness and Wellbeing, part of the Phillosophy2.0 Group—welcoming people with disabilities, everyday movers, busy professionals, and anyone who feels left out of traditional gyms.',
+      'Sports injury massage therapy and personalised training in Bradford and West Yorkshire from TBD Fitness and Wellbeing, part of the Phillosophy2.0 Group - built to help you move freely, bounce back from setbacks, and train with confidence.',
     primaryCta: 'Book a Session',
     secondaryCta: 'Explore Services',
     snapshotTitle: 'What every session offers',
@@ -160,10 +160,10 @@ export const siteConfig: SiteConfig = {
   },
 
   intro: {
-    title: 'Fitness and Recovery That Meet You Where You Are',
+    title: 'Where Targeted Recovery Meets Purposeful Training',
     paragraphs: [
-      'Traditional gyms and recovery services often feel intimidating, noisy, or built around a single “typical” body—leaving out people with disabilities, long-term conditions, chronic stiffness, or busy, complicated lives across Bradford and West Yorkshire.',
-      'At TBD Fitness and Wellbeing, we bring together sports injury massage therapy and personal training in a calm, adaptable environment. Whether you live with a physical or sensory disability, are managing ongoing muscular tension, returning after a setback, or building strength at your own pace, every session is shaped around your body, comfort, and goals.',
+      'Too often, people treat recovery and training as two separate worlds. You push hard in the gym, run, or play sport, pick up tightness or a niggle, and either stop training completely or push through discomfort without a clear plan.',
+      'At TBD Fitness and Wellbeing, we connect hands-on sports injury massage therapy with structured personal training. Whether you are easing post-training tension, recovering from a soft-tissue setback, or building strength for everyday life and sport, every session is shaped around how your body moves and adapts.',
     ],
   },
 
