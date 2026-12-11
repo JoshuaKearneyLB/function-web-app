@@ -1,20 +1,19 @@
 ---
-import { siteConfig } from '../config/site';
+import { settings } from '../config/site';
 
 interface Props {
   /** Use light text when the logo sits on the dark teal footer. */
   tone?: 'default' | 'light';
-  href?: string;
 }
 
-const { tone = 'default', href = '#top' } = Astro.props;
+const { tone = 'default' } = Astro.props;
 const light = tone === 'light';
 ---
 
 <a
-  href={href}
+  href="/"
   class="inline-flex min-h-[48px] items-center gap-3 rounded-lg"
-  aria-label={`${siteConfig.businessNameDisplay}, part of the ${siteConfig.parentGroup} — back to top`}
+  aria-label={`${settings.businessName}, part of the ${settings.parentGroup}: home`}
 >
   <!-- Geometric arch (support) with a rising movement line (progress). -->
   <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false" class="shrink-0">
@@ -35,10 +34,14 @@ const light = tone === 'light';
   </svg>
   <span class="flex flex-col leading-tight">
     <span class:list={['font-heading text-[1.0625rem] font-bold tracking-tight', light ? 'text-white' : 'text-ink']}>
-      {siteConfig.businessNameDisplay}
+      {settings.businessName}
     </span>
-    <span class:list={['text-[0.8125rem] font-medium', light ? 'text-[#D8E7EA]' : 'text-ink-muted']}>
-      Part of the {siteConfig.parentGroup}
+    <!-- In the header this line is hidden on small phones so the bar stays compact;
+         the footer logo and the page copy still say it. -->
+    <span
+      class:list={['text-[0.8125rem] font-medium', light ? 'text-[#D8E7EA]' : 'hidden text-ink-muted sm:block']}
+    >
+      Part of the {settings.parentGroup}
     </span>
   </span>
 </a>

@@ -1,28 +1,87 @@
 ---
+import HandHeart from 'lucide-astro/HandHeart';
+import Dumbbell from 'lucide-astro/Dumbbell';
+import Activity from 'lucide-astro/Activity';
+import Accessibility from 'lucide-astro/Accessibility';
+import MessageCircle from 'lucide-astro/MessageCircle';
+import HeartHandshake from 'lucide-astro/HeartHandshake';
+import ArrowRight from 'lucide-astro/ArrowRight';
 import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
-import Intro from '../components/Intro.astro';
-import TrustStrip from '../components/TrustStrip.astro';
-import Services from '../components/Services.astro';
-import Approach from '../components/Approach.astro';
-import HowItWorks from '../components/HowItWorks.astro';
-import Faq from '../components/Faq.astro';
-import Booking from '../components/Booking.astro';
-import Footer from '../components/Footer.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { home } from '../config/site';
+
+const pillarIcons = [HandHeart, Dumbbell, Activity];
+const whyIcons = [Accessibility, MessageCircle, HeartHandshake];
 ---
 
-<Layout>
-  <Navbar />
-  <main id="main" tabindex="-1">
-    <Hero />
-    <Intro />
-    <TrustStrip />
-    <Services />
-    <Approach />
-    <HowItWorks />
-    <Faq />
-    <Booking />
-  </main>
-  <Footer />
+<Layout title={home.hero.headline} description={home.hero.subheadline} structuredData>
+  <Hero />
+
+  <!-- Intro / Value Block, then the Core Pillars Summary -->
+  <section aria-labelledby="intro-title" class="border-t border-line">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <div class="max-w-3xl">
+        <h2 id="intro-title">{home.intro.title}</h2>
+        {home.intro.paragraphs.map((p) => <p class="mt-5 text-lg text-ink-muted">{p}</p>)}
+      </div>
+
+      <ul class="mt-12 grid gap-6 md:grid-cols-3">
+        {
+          home.pillars.map((pillar, i) => {
+            const Icon = pillarIcons[i] ?? HandHeart;
+            return (
+              <li class="flex flex-col rounded-2xl border border-line bg-surface p-7 shadow-card">
+                <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-tint text-brand">
+                  <Icon size={26} aria-hidden="true" />
+                </span>
+                <h3 class="mt-4">
+                  <a
+                    href={`/services/#${pillar.id}`}
+                    class="motion-ok inline-flex min-h-[48px] items-center gap-2 rounded-lg text-ink underline-offset-4 hover:text-brand hover:underline"
+                  >
+                    {pillar.name}
+                    <ArrowRight size={18} class="shrink-0 text-brand" aria-hidden="true" />
+                  </a>
+                </h3>
+                <p class="mt-1 text-ink-muted">{pillar.text}</p>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title" class="border-y border-line bg-tint">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <h2 id="why-title">{home.why.title}</h2>
+      <ul class="mt-10 grid gap-8 md:grid-cols-3">
+        {
+          home.why.items.map((item, i) => {
+            const Icon = whyIcons[i] ?? HeartHandshake;
+            return (
+              <li class="flex items-start gap-4">
+                <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface text-brand shadow-card">
+                  <Icon size={24} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 class="text-lg">{item.title}</h3>
+                  <p class="mt-1 text-ink-muted">{item.text}</p>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBanner
+    id="closing-title"
+    headline={home.closing.headline}
+    body={home.closing.body}
+    label={home.closing.cta}
+    href="/contact/"
+  />
 </Layout>

@@ -1,0 +1,178 @@
+---
+import Send from 'lucide-astro/Send';
+import { settings, services, isPlaceholder } from '../config/site';
+
+const formReady = !isPlaceholder(settings.web3FormsAccessKey);
+const field =
+  'motion-ok mt-2 block min-h-[48px] w-full rounded-lg border border-line-strong bg-surface px-4 py-3 text-[1.0625rem] text-ink placeholder:text-ink-muted focus-visible:border-brand';
+const label = 'block font-medium text-ink';
+---
+
+<!--
+  Web3Forms enquiry form. With JavaScript it submits in place and shows an
+  accessible status message; without JavaScript it posts straight to Web3Forms.
+  Until settings.web3FormsAccessKey is filled in, nothing is sent.
+-->
+<form
+  id="enquiry-form"
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  aria-labelledby="page-title"
+  class="space-y-6 rounded-2xl border border-line bg-surface p-7 shadow-card sm:p-9"
+  data-form-ready={formReady ? 'true' : 'false'}
+>
+  <input type="hidden" name="access_key" value={settings.web3FormsAccessKey} />
+  <input type="hidden" name="subject" value={`New enquiry from the ${settings.businessName} website`} />
+  <input type="hidden" name="from_name" value={`${settings.businessName} website`} />
+  <!-- Honeypot: real visitors never see or fill this. -->
+  <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
+  <div>
+    <label for="name" class={label}>Full name <span class="text-ink-muted">(required)</span></label>
+    <input id="name" name="name" type="text" autocomplete="name" required class={field} />
+  </div>
+
+  <div>
+    <label for="email" class={label}>Email address <span class="text-ink-muted">(required)</span></label>
+    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required class={field} />
+  </div>
+
+  <div>
+    <label for="phone" class={label}>Phone number <span class="text-ink-muted">(optional)</span></label>
+    <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" class={field} />
+  </div>
+
+  <div>
+    <label for="area" class={label}>Postcode or area <span class="text-ink-muted">(optional)</span></label>
+    <input id="area" name="area" type="text" autocomplete="postal-code" class={field} />
+  </div>
+
+  <div>
+    <label for="service" class={label}>Service</label>
+    <select id="service" name="service" class={field}>
+      <option value="Not sure yet">Not sure yet</option>
+      {services.list.map((s) => <option value={s.name} data-id={s.id}>{s.name}</option>)}
+    </select>
+  </div>
+
+  <div>
+    <label for="message" class={label}>Message <span class="text-ink-muted">(optional)</span></label>
+    <textarea id="message" name="message" rows="6" class={field}></textarea>
+  </div>
+
+  <div id="form-errors" class="rounded-lg border-2 border-[#9B1C1C] bg-[#FDF2F2] p-4 text-[#7F1D1D]" role="alert" hidden>
+  </div>
+
+  <button
+    type="submit"
+    class="motion-ok inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-brand font-semibold text-white hover:bg-brand-hover disabled:cursor-wait disabled:opacity-80"
+  >
+    <Send size={20} aria-hidden="true" />
+    <span data-submit-label>Send Enquiry</span>
+  </button>
+
+  <div id="form-status" role="status" aria-live="polite" class="empty:hidden"></div>
+</form>
+
+<script>
+  const form = document.getElementById('enquiry-form') as HTMLFormElement | null;
+  const select = document.getElementById('service') as HTMLSelectElement | null;
+  const errors = document.getElementById('form-errors');
+  const status = document.getElementById('form-status');
+
+  // With JavaScript we show our own accessible error summary; without it the
+  // browser's native required-field validation still applies.
+  if (form) form.noValidate = true;
+
+  // "Book Massage Therapy" etc. link here as /contact/?service=massage.
+  const wanted = new URLSearchParams(window.location.search).get('service');
+  if (wanted && select) {
+    const option = Array.from(select.options).find((o) => o.dataset.id === wanted);
+    if (option) select.value = option.value;
+  }
+
+  const LABELS: Record<string, string> = {
+    name: 'Full name',
+    email: 'Email address',
+  };
+
+  function showErrors(fields: HTMLInputElement[]) {
+    if (!errors) return;
+    errors.replaceChildren();
+    const heading = document.createElement('p');
+    heading.className = 'font-semibold';
+    heading.textContent = '⚠ Please check the following:';
+    const list = document.createElement('ul');
+    list.className = 'mt-2 list-disc pl-5';
+    for (const f of fields) {
+      const li = document.createElement('li');
+      const what = LABELS[f.name] ?? f.name;
+      li.textContent = f.validity.typeMismatch ? `${what}: please enter a valid email address` : `${what} is required`;
+      list.append(li);
+      f.setAttribute('aria-invalid', 'true');
+    }
+    errors.append(heading, list);
+    errors.hidden = false;
+    fields[0]?.focus();
+  }
+
+  function showStatus(kind: 'success' | 'error', message: string) {
+    if (!status) return;
+    status.replaceChildren();
+    const box = document.createElement('div');
+    box.className =
+      kind === 'success'
+        ? 'rounded-lg border-2 border-brand bg-tint p-4 font-medium text-ink'
+        : 'rounded-lg border-2 border-[#9B1C1C] bg-[#FDF2F2] p-4 font-medium text-[#7F1D1D]';
+    box.textContent = `${kind === 'success' ? '✓ ' : '⚠ '}${message}`;
+    status.append(box);
+  }
+
+  form?.addEventListener('input', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.getAttribute('aria-invalid') === 'true' && t.checkValidity()) t.removeAttribute('aria-invalid');
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (errors) errors.hidden = true;
+    const invalid = Array.from(form.querySelectorAll<HTMLInputElement>('input, textarea, select')).filter(
+      (f) => f.type !== 'hidden' && !f.checkValidity(),
+    );
+    if (invalid.length) {
+      showErrors(invalid);
+      return;
+    }
+
+    if (form.dataset.formReady !== 'true') {
+      showStatus('error', 'Sorry, online enquiries are not switched on yet. Please check back soon.');
+      return;
+    }
+
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const label = form.querySelector<HTMLElement>('[data-submit-label]');
+    if (button) button.disabled = true;
+    if (label) label.textContent = 'Sending…';
+
+    try {
+      const body = JSON.stringify(Object.fromEntries(new FormData(form)));
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body,
+      });
+      const json = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
+      if (res.ok && json.success) {
+        form.reset();
+        showStatus('success', 'Thank you, your enquiry has been sent. We will be in touch soon.');
+      } else {
+        showStatus('error', json.message || 'Sorry, something went wrong. Please try again.');
+      }
+    } catch {
+      showStatus('error', 'Sorry, your message could not be sent. Please check your connection and try again.');
+    } finally {
+      if (button) button.disabled = false;
+      if (label) label.textContent = 'Send Enquiry';
+    }
+  });
+</script>

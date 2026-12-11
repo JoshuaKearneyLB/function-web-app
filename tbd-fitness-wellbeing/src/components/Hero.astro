@@ -1,33 +1,25 @@
 ---
-import MapPin from 'lucide-astro/MapPin';
-import CircleCheck from 'lucide-astro/CircleCheck';
 import ArrowRight from 'lucide-astro/ArrowRight';
-import { siteConfig } from '../config/site';
+import { home } from '../config/site';
 
-const { hero } = siteConfig;
+const { hero } = home;
 ---
 
-<section id="top" aria-labelledby="hero-title" class="relative overflow-hidden">
+<section aria-labelledby="hero-title" class="relative overflow-hidden">
   <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:py-24">
     <div class="lg:col-span-7">
-      <p
-        class="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-line bg-surface px-4 text-[0.9375rem] font-semibold text-accent-text"
-      >
-        <MapPin size={18} aria-hidden="true" />
-        {hero.eyebrow}
-      </p>
-      <h1 id="hero-title" class="mt-6">{hero.headline}</h1>
+      <h1 id="hero-title">{hero.headline}</h1>
       <p class="mt-6 text-lg text-ink-muted">{hero.subheadline}</p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <a
-          href="#book"
+          href="/contact/"
           class="motion-ok inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-brand px-6 font-semibold text-white hover:bg-brand-hover"
         >
           {hero.primaryCta}
           <ArrowRight size={20} aria-hidden="true" />
         </a>
         <a
-          href="#services"
+          href="/services/"
           class="motion-ok inline-flex min-h-[52px] items-center justify-center rounded-lg border-2 border-brand bg-surface px-6 font-semibold text-brand hover:bg-tint"
         >
           {hero.secondaryCta}
@@ -35,39 +27,31 @@ const { hero } = siteConfig;
       </div>
     </div>
 
-    <!-- Session card built from HTML/SVG, no stock photos. -->
-    <div class="lg:col-span-5">
-      <div class="relative rounded-2xl border border-line bg-surface p-7 shadow-card sm:p-8">
-        <div class="flex items-center justify-between gap-4">
-          <h2 class="text-xl sm:text-2xl">{hero.snapshotTitle}</h2>
-          <span class="rounded-full bg-tint px-3 py-1 text-sm font-semibold text-brand">{hero.snapshotChip}</span>
-        </div>
-
-        <svg viewBox="0 0 320 120" class="mt-6 w-full" aria-hidden="true" focusable="false">
-          <rect x="1" y="1" width="318" height="118" rx="14" fill="#EEF5F6" stroke="#CBD5E1"></rect>
-          <!-- recovery → training → steady progress -->
-          <path d="M40 88 C 90 88, 110 60, 160 60 S 240 32, 280 32" fill="none" stroke="#C85A32" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"></path>
-          <circle cx="40" cy="88" r="14" fill="#FFFFFF" stroke="#0F4C5C" stroke-width="3"></circle>
-          <path d="M34 88h12M40 82v12" stroke="#0F4C5C" stroke-width="3" stroke-linecap="round"></path>
-          <circle cx="160" cy="60" r="14" fill="#FFFFFF" stroke="#0F4C5C" stroke-width="3"></circle>
-          <path d="M152 60h16M152 55v10M168 55v10" stroke="#0F4C5C" stroke-width="3" stroke-linecap="round"></path>
-          <circle cx="280" cy="32" r="14" fill="#0F4C5C"></circle>
-          <path d="M273 32l5 5 9-10" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+    <!-- Decorative illustration only (no text): recovery → training → steady progress. -->
+    <div class="hidden lg:col-span-5 lg:block" aria-hidden="true">
+      <div class="rounded-3xl border border-line bg-surface p-8 shadow-card">
+        <svg viewBox="0 0 320 220" class="w-full" focusable="false">
+          <rect x="1" y="1" width="318" height="218" rx="18" fill="#EEF5F6" stroke="#CBD5E1"></rect>
+          <path
+            d="M48 168 C 100 168, 116 118, 160 118 S 236 64, 272 64"
+            fill="none"
+            stroke="#C85A32"
+            stroke-width="4"
+            stroke-dasharray="9 9"
+            stroke-linecap="round"></path>
+          <circle cx="48" cy="168" r="22" fill="#FFFFFF" stroke="#0F4C5C" stroke-width="4"></circle>
+          <path d="M38 168h20M48 158v20" stroke="#0F4C5C" stroke-width="4" stroke-linecap="round"></path>
+          <circle cx="160" cy="118" r="22" fill="#FFFFFF" stroke="#0F4C5C" stroke-width="4"></circle>
+          <path d="M148 118h24M148 110v16M172 110v16" stroke="#0F4C5C" stroke-width="4" stroke-linecap="round"></path>
+          <circle cx="272" cy="64" r="22" fill="#0F4C5C"></circle>
+          <path
+            d="M261 64l8 8 14-16"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
         </svg>
-
-        <ul class="mt-6 space-y-4">
-          {
-            hero.snapshotPoints.map((point) => (
-              <li class="flex items-start gap-3">
-                <CircleCheck size={24} class="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
-                <span class="font-medium text-ink">{point}</span>
-              </li>
-            ))
-          }
-        </ul>
-        <p class="mt-6 border-t border-line pt-5 text-[0.9375rem] text-ink-muted">
-          Covering {siteConfig.locationShort}.
-        </p>
       </div>
     </div>
   </div>

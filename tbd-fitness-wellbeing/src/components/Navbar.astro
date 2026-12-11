@@ -2,7 +2,11 @@
 import Menu from 'lucide-astro/Menu';
 import X from 'lucide-astro/X';
 import Logo from './Logo.astro';
-import { siteConfig } from '../config/site';
+import { nav, home } from '../config/site';
+
+// Mark the link for the page being viewed (works with or without a trailing slash).
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => href === path;
 ---
 
 <header class="sticky top-0 z-50 border-b border-line bg-page/95 backdrop-blur-sm">
@@ -11,11 +15,15 @@ import { siteConfig } from '../config/site';
 
     <ul class="hidden items-center gap-1 lg:flex">
       {
-        siteConfig.nav.map((link) => (
+        nav.map((link) => (
           <li>
             <a
               href={link.href}
-              class="motion-ok inline-flex min-h-[48px] items-center rounded-lg px-4 font-medium text-ink hover:bg-tint"
+              aria-current={isCurrent(link.href) ? 'page' : undefined}
+              class:list={[
+                'motion-ok inline-flex min-h-[48px] items-center rounded-lg px-4 font-medium hover:bg-tint',
+                isCurrent(link.href) ? 'bg-tint text-brand underline decoration-2 underline-offset-8' : 'text-ink',
+              ]}
             >
               {link.label}
             </a>
@@ -26,10 +34,10 @@ import { siteConfig } from '../config/site';
 
     <div class="flex items-center gap-2">
       <a
-        href="#book"
+        href="/contact/"
         class="motion-ok hidden min-h-[48px] items-center rounded-lg bg-brand px-5 py-3 font-medium text-white hover:bg-brand-hover sm:inline-flex"
       >
-        Book a Session
+        {home.hero.primaryCta}
       </a>
       <button
         type="button"
@@ -48,12 +56,15 @@ import { siteConfig } from '../config/site';
   <div id="mobile-menu" class="border-t border-line bg-page lg:hidden" hidden>
     <ul class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:px-6">
       {
-        siteConfig.nav.map((link) => (
+        nav.map((link) => (
           <li>
             <a
               href={link.href}
-              class="flex min-h-[48px] items-center rounded-lg px-3 text-[1.0625rem] font-medium text-ink hover:bg-tint"
-              data-close-menu
+              aria-current={isCurrent(link.href) ? 'page' : undefined}
+              class:list={[
+                'flex min-h-[48px] items-center rounded-lg px-3 text-[1.0625rem] font-medium hover:bg-tint',
+                isCurrent(link.href) ? 'bg-tint text-brand' : 'text-ink',
+              ]}
             >
               {link.label}
             </a>
@@ -62,11 +73,10 @@ import { siteConfig } from '../config/site';
       }
       <li class="pt-2">
         <a
-          href="#book"
+          href="/contact/"
           class="flex min-h-[48px] items-center justify-center rounded-lg bg-brand px-5 font-medium text-white hover:bg-brand-hover"
-          data-close-menu
         >
-          Book a Session
+          {home.hero.primaryCta}
         </a>
       </li>
     </ul>
@@ -87,7 +97,6 @@ import { siteConfig } from '../config/site';
   }
 
   toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  menu?.querySelectorAll('[data-close-menu]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
       setOpen(false);

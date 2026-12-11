@@ -1,19 +1,27 @@
 ---
-import { siteConfig } from '../config/site';
+import { isPlaceholder } from '../config/site';
+
+interface Props {
+  title: string;
+  items: { question: string; answer: string }[];
+}
+
+const { title, items } = Astro.props;
+// A question whose answer is still a [placeholder] stays off the page.
+const ready = items.filter((item) => !isPlaceholder(item.answer));
 ---
 
-<section id="faq" aria-labelledby="faq-title" class="border-y border-line bg-tint">
-  <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24">
-    <p class="font-semibold uppercase tracking-wider text-accent-text">FAQ</p>
-    <h2 id="faq-title" class="mt-2">Questions people often ask</h2>
+<section id="faq" aria-labelledby="faq-title" class="border-t border-line bg-tint">
+  <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-20">
+    <h2 id="faq-title">{title}</h2>
 
     <!-- Native <details>/<summary>: works without JavaScript and with keyboards and screen readers. -->
-    <div class="mt-10 space-y-4">
+    <div class="mt-8 space-y-4">
       {
-        siteConfig.faqs.map((faq) => (
+        ready.map((item) => (
           <details class="group rounded-2xl border border-line bg-surface shadow-card">
             <summary class="motion-ok flex min-h-[48px] items-center justify-between gap-4 rounded-2xl px-6 py-4 font-heading text-[1.0625rem] font-semibold text-ink hover:bg-page">
-              <span>{faq.question}</span>
+              <span>{item.question}</span>
               <svg
                 class="faq-chevron h-6 w-6 shrink-0 text-brand"
                 viewBox="0 0 24 24"
@@ -29,7 +37,7 @@ import { siteConfig } from '../config/site';
               </svg>
             </summary>
             <div class="px-6 pb-6">
-              <p class="text-ink-muted">{faq.answer}</p>
+              <p class="text-ink-muted">{item.answer}</p>
             </div>
           </details>
         ))

@@ -1,13 +1,40 @@
-# TBD Fitness & Wellbeing — website
+# TBD Fitness and Wellbeing — website
 
-Static, zero-running-cost landing page for an inclusive sports injury massage therapy and personal
-training service in Bradford & West Yorkshire (part of the Phillosophy2.0 Group).
+Static website for TBD Fitness and Wellbeing (part of the Phillosophy2.0 Group): sports injury
+massage therapy and personal training in Bradford & West Yorkshire.
 
-Page copy follows Phil's business overview document (the Bradford & West Yorkshire version). Anything
-it leaves undecided (session location, contact details, hours, pricing) stays a placeholder and is
-not claimed on the page.
+Astro (static output) · TypeScript strict · Tailwind CSS v4 · lucide-astro icons · minimal vanilla JS.
 
-Astro (static output) · TypeScript strict · Tailwind CSS v4 · lucide-astro icons · ~2 KB of vanilla JS.
+## Pages
+
+| Page | URL | Copy source (Phil's business overview document, Bradford & West Yorkshire version) |
+| --- | --- | --- |
+| Home | `/` | "1. Homepage Copy" |
+| About | `/about/` | "2. About Section / About Page Copy" |
+| Services | `/services/` | "3. Services Page Copy", including the Accessibility & Service FAQ |
+| Contact | `/contact/` | Enquiry form; heading and intro reuse the Home page's closing banner ("Get in Touch") |
+
+## Editing the copy
+
+All wording lives in **`src/config/site.ts`**, word for word from the document. Text sits between
+backticks, so apostrophes and quotes can be typed normally. Keep the backticks and the comma after
+each value.
+
+The only filled-in placeholder is the "Where are sessions held?" answer, which uses the document's own
+"mobile home visits across Bradford & West Yorkshire" option.
+
+## Business details (`settings` in `src/config/site.ts`)
+
+Values in `[square brackets]` are placeholders and are kept **off** the website until they are
+replaced (brackets included).
+
+| Field | Effect once filled in |
+| --- | --- |
+| `email`, `phone`, `whatsappUrl`, `instagramHandle` + `instagramUrl` | Contact links on the Contact page and in the footer |
+| `bookingUrl` | Online booking calendar (e.g. Cal.com) embedded on the Contact page |
+| `web3FormsAccessKey` | Switches the enquiry form on (free key from web3forms.com; messages go to the email it is registered to). Until then, submitting shows "not switched on yet" and sends nothing |
+
+Also update `site` in `astro.config.mjs` to the live domain (used for canonical and social-preview URLs).
 
 ## Run
 
@@ -18,40 +45,18 @@ npm run build    # astro check (types) + static build into dist/
 npm run preview  # serve dist/
 ```
 
-## Fill in the business details
-
-Everything lives in `src/config/site.ts`. Values in `[square brackets]` are placeholders:
-replace the whole value (brackets included) and rebuild.
-
-| Field | Effect when filled in |
-| --- | --- |
-| `businessName` / `businessNameDisplay` | Page title, logo, footer, structured data |
-| `sessionLocation` | Where sessions happen (studio / mobile / partner gym), shown in the contact card and the "Where are sessions held?" FAQ. Until set, a neutral "we are finalising session locations" line is shown |
-| `contactEmail`, `contactPhone`, `whatsappLink`, `instagramUrl` / `instagramHandle` | Contact links. Each one is left off the page entirely until it is filled in |
-| `calComBookingUrl` | Adds an online booking card with the live Cal.com page in an iframe and an **Open Booking Calendar** button. Hidden until set |
-| `web3FormsAccessKey` | Connects the enquiry form. Until then, submitting shows an honest "not switched on yet" message and sends nothing |
-| `servicePostcodes`, `serviceHours` | Contact card (hidden until set) |
-
-Also update `site` in `astro.config.mjs` to the live domain (canonical and OpenGraph URLs).
-
-Get a free Web3Forms access key at web3forms.com (the key is public by design; submissions go to the email it is registered to).
-
 ## Deploy
 
-Live on Vercel (project `tbd-fitness-wellbeing`): framework Astro, build command `npm run build`,
-output directory `dist`, root directory `tbd-fitness-wellbeing` while this folder is inside a larger repo.
-
-### Cloudflare Pages (alternative)
-
-Connect the repository in Cloudflare Pages with: build command `npm run build`, output directory `dist`,
-root directory `tbd-fitness-wellbeing` (if this folder stays inside a larger repo), Node 22.23+.
-No environment variables or server adapter are needed.
+Vercel project `tbd-fitness-wellbeing`: framework Astro, build command `npm run build`, output
+directory `dist`, root directory left blank (the repository root is the site root). No environment
+variables or server adapter are needed. Any static host works the same way (e.g. Cloudflare Pages).
 
 ## Accessibility notes
 
-- All interactive elements are at least 48×48px; visible focus ring everywhere; skip link; native `<details>` FAQ.
+- All interactive elements are at least 48×48px; visible focus ring everywhere; skip link; the current
+  page is marked in the menu; native `<details>` FAQ that works without JavaScript.
 - Motion (smooth scroll, transitions) only runs under `prefers-reduced-motion: no-preference`.
-- Form errors and status use text and symbols, not colour alone; errors are announced and focus moves to the first problem.
-- Colour adjustments versus the brief, so all text meets WCAG AAA (7:1):
-  `--text-secondary` is `#425066` (brief: `#475569`, which is 6.9:1 on the tint band), and terracotta text
-  uses `--accent-warm-text` `#853718`. The brief's `#C85A32` (4.0:1) is kept for decorative graphics only.
+- Form errors and status use text and symbols, not colour alone; errors are announced and focus moves
+  to the first problem.
+- Colour adjustments so all text meets WCAG AAA (7:1): `--text-secondary` is `#425066`, and terracotta
+  text uses `--accent-warm-text` `#853718`; `#C85A32` is used for decorative graphics only.

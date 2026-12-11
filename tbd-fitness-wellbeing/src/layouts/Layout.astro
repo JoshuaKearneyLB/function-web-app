@@ -1,46 +1,46 @@
 ---
 import '../styles/global.css';
-import { siteConfig, isPlaceholder, unwrap } from '../config/site';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { settings, services, isPlaceholder } from '../config/site';
 
 interface Props {
-  title?: string;
-  description?: string;
+  /** The page's own heading, used in the browser tab and search results. */
+  title: string;
+  /** A sentence from the page's own copy, used as the search/social description. */
+  description: string;
+  /** Adds business structured data for search engines (home page only). */
+  structuredData?: boolean;
 }
 
-const { title = siteConfig.seo.title, description = siteConfig.seo.description } = Astro.props;
-const brand = unwrap(siteConfig.businessName);
+const { title, description, structuredData = false } = Astro.props;
+const brand = settings.businessName;
 const pageTitle = `${title} | ${brand}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
 
-// LocalBusiness structured data. Placeholder values are left out so search
-// engines never index "[07XXX XXXXXX]"-style tokens.
+// Placeholder values are left out so search engines never index "[07XXX XXXXXX]".
 const real = (v: string) => (isPlaceholder(v) ? undefined : v);
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'HealthAndBeautyBusiness',
-  name: brand,
-  description,
-  url: canonical,
-  slogan: siteConfig.tagline,
-  parentOrganization: { '@type': 'Organization', name: siteConfig.parentGroup },
-  email: real(siteConfig.contactEmail),
-  telephone: real(siteConfig.contactPhone),
-  sameAs: real(siteConfig.instagramUrl) ? [siteConfig.instagramUrl] : undefined,
-  areaServed: [
-    { '@type': 'City', name: 'Bradford' },
-    { '@type': 'AdministrativeArea', name: 'West Yorkshire' },
-  ],
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Bradford',
-    addressRegion: 'West Yorkshire',
-    addressCountry: 'GB',
-  },
-  makesOffer: siteConfig.services.map((s) => ({
-    '@type': 'Offer',
-    itemOffered: { '@type': 'Service', name: s.name, description: s.summary },
-  })),
-};
+const schema = structuredData
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'HealthAndBeautyBusiness',
+      name: brand,
+      description,
+      url: canonical,
+      parentOrganization: { '@type': 'Organization', name: settings.parentGroup },
+      email: real(settings.email),
+      telephone: real(settings.phone),
+      sameAs: real(settings.instagramUrl) ? [settings.instagramUrl] : undefined,
+      areaServed: [
+        { '@type': 'City', name: 'Bradford' },
+        { '@type': 'AdministrativeArea', name: 'West Yorkshire' },
+      ],
+      makesOffer: services.list.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.name, description: s.overview },
+      })),
+    }
+  : null;
 ---
 
 <!doctype html>
@@ -71,15 +71,19 @@ const schema = {
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
     />
 
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
-  <body class="min-h-screen bg-page font-body text-ink antialiased">
+  <body class="flex min-h-screen flex-col bg-page font-body text-ink antialiased">
     <a
       href="#main"
       class="skip-link inline-flex min-h-[48px] items-center rounded-lg bg-brand px-5 font-medium text-white"
     >
       Skip to main content
     </a>
-    <slot />
+    <Navbar />
+    <main id="main" tabindex="-1" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>

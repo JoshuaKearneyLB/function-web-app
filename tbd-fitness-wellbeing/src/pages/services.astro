@@ -1,0 +1,71 @@
+---
+import HandHeart from 'lucide-astro/HandHeart';
+import Dumbbell from 'lucide-astro/Dumbbell';
+import Activity from 'lucide-astro/Activity';
+import ArrowRight from 'lucide-astro/ArrowRight';
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Faq from '../components/Faq.astro';
+import { services } from '../config/site';
+
+const icons = [HandHeart, Dumbbell, Activity];
+---
+
+<Layout title={services.header.headline} description={services.header.subheadline}>
+  <PageHeader headline={services.header.headline} subheadline={services.header.subheadline} />
+
+  <div class="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:px-6 sm:py-20">
+    {
+      services.list.map((service, i) => {
+        const Icon = icons[i] ?? HandHeart;
+        const titleId = `${service.id}-title`;
+        return (
+          <section
+            id={service.id}
+            aria-labelledby={titleId}
+            class="rounded-2xl border border-line bg-surface p-7 shadow-card sm:p-10"
+          >
+            <div class="flex items-center gap-4">
+              <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tint text-brand">
+                <Icon size={26} aria-hidden="true" />
+              </span>
+              <h2 id={titleId} class="text-2xl sm:text-3xl">
+                {service.name}
+              </h2>
+            </div>
+            <p class="mt-5 text-lg text-ink-muted">{service.overview}</p>
+
+            <div class="mt-8 grid gap-8 md:grid-cols-2">
+              <div>
+                <h3>{services.whoItsForLabel}</h3>
+                <ul class="mt-3 list-disc space-y-2 pl-5 text-ink-muted marker:text-accent">
+                  {service.whoItsFor.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3>{services.whatToExpectLabel}</h3>
+                <ul class="mt-3 list-disc space-y-2 pl-5 text-ink-muted marker:text-accent">
+                  {service.whatToExpect.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <a
+              href={`/contact/?service=${service.id}`}
+              class="motion-ok mt-8 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-brand px-6 font-semibold text-white hover:bg-brand-hover"
+            >
+              {service.cta}
+              <ArrowRight size={20} aria-hidden="true" />
+            </a>
+          </section>
+        );
+      })
+    }
+  </div>
+
+  <Faq title={services.faqTitle} items={services.faqs} />
+</Layout>
